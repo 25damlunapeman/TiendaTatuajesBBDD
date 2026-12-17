@@ -5,6 +5,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.Properties;
 
 public class Modelo {
@@ -132,6 +133,15 @@ public class Modelo {
         }
     }
 
+    void insertarCliente(String nombre, String apellido, String telefono, String email, LocalDate fechaNacimineto){
+
+    }
+    void insertarEmpleado(){
+
+    }
+    void insertarServicio(){
+
+    }
 
 
 

@@ -19,11 +19,26 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
         setOptions();
         addActionListeners(this);
         addWindowSelectionListener(this);
-        refrescarTodo();
-        iniciar();
+        //refrescarTodo();
+        //iniciar();
     }
 
     private void addActionListeners(ActionListener listener){
+        vista.btnValidate.addActionListener(listener);
+        vista.btnAnadirCliente.addActionListener(listener);
+        vista.btnAnadirEmpleado.addActionListener(listener);
+        vista.btnAnadirServicio.addActionListener(listener);
+        vista.btnEliminarCliente.addActionListener(listener);
+        vista.btnEliminarEmpleado.addActionListener(listener);
+        vista.btnEliminarServico.addActionListener(listener);
+        vista.btnModificarCliente.addActionListener(listener);
+        vista.btnModificarEmpleado.addActionListener(listener);
+        vista.btnModificarServicio.addActionListener(listener);
+        vista.optionDialog.btnOpcionesGuardar.addActionListener(listener);
+        vista.itemOpciones.addActionListener(listener);
+        vista.itemDesconectar.addActionListener(listener);
+        vista.itemSalir.addActionListener(listener);
+
 
     }
 
@@ -36,6 +51,16 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
         vista.optionDialog.txtUsuario.setText(modelo.getUser());
         vista.optionDialog.pfPass.setText(modelo.getPassword());
         vista.optionDialog.pfAdmin.setText(modelo.getAdminPassword());
+    }
+
+    private void borrarCamposCliente(){
+
+    }
+    private void borrarCamposEmpleado(){
+
+    }
+    private void borrarCamposServicio(){
+
     }
 
     @Override
