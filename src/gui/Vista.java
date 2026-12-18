@@ -138,7 +138,7 @@ public class Vista extends JFrame {
         btnValidate = new JButton("Validar");
         btnValidate.setActionCommand("abrirOpciones");
         adminPassword = new JPasswordField();
-        adminPassword.setPreferredSize(new Dimension(100, 26));
+        adminPassword.setPreferredSize(new Dimension(100, 30));
         Object[] options = new Object[]{adminPassword, btnValidate}; //creo vector con boton y contraseña
         JOptionPane jop = new JOptionPane("Introduce la contraseña",
                 JOptionPane.WARNING_MESSAGE, JOptionPane.YES_NO_OPTION, null, options);
