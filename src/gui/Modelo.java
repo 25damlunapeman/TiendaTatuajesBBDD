@@ -3,7 +3,6 @@ package gui;
 import java.io.*;
 import java.sql.*;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.Properties;
 
 public class Modelo {
@@ -181,7 +180,7 @@ public class Modelo {
         }
 
     }
-    void insertarServicio(String cliente, String empleado, String tipoServicio, String estiloTatuaje, Float precio, LocalDateTime fechaCita){
+    void insertarServicio(String cliente, String empleado, String tipoServicio, String estiloTatuaje, String precio, LocalDate fechaCita){
         String sentenciaSql= "INSERT INTO servicios (idCliente, idEmpleado, tipoServicio, estiloTatuaje, precio, fechaCita) "+
                 "VALUES (?,?,?,?,?,?)";
         PreparedStatement sentencia= null;
@@ -196,7 +195,7 @@ public class Modelo {
             sentencia.setString(3,tipoServicio);
             sentencia.setString(4,estiloTatuaje);
             sentencia.setFloat(5,precio);
-            sentencia.setDate(6,Date.valueOf(String.valueOf(fechaCita)));
+            sentencia.setDate(6,Date.valueOf(fechaCita));
             sentencia.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -262,7 +261,7 @@ public class Modelo {
         }
 
     }
-    void modificarServicio (String cliente, String empleado, String tipoServicio, String estiloTatuaje, Float precio, LocalDateTime fechaCita, int idServicio){
+    void modificarServicio (String cliente, String empleado, String tipoServicio, String estiloTatuaje, String precio, LocalDate fechaCita, int idServicio){
         String sentenciaSql= "UPDATE servicios SET cliente=?, empleado=?,tipoServicio=?, estiloTatuaje=?, precio=?, fechaCita=? WHERE idServicios=?";
         PreparedStatement sentencia= null;
 
@@ -276,7 +275,7 @@ public class Modelo {
             sentencia.setString(3,tipoServicio);
             sentencia.setString(4,estiloTatuaje);
             sentencia.setFloat(5,precio);
-            sentencia.setDate(6,Date.valueOf(String.valueOf(fechaCita)));
+            sentencia.setDate(6,Date.valueOf(fechaCita));
             sentencia.setInt(7,idServicio);
             sentencia.executeUpdate();
         } catch (SQLException e) {
@@ -292,7 +291,7 @@ public class Modelo {
         }
     }
 
-    void borrrCliente(int idCliente) {
+    void borrarCliente(int idCliente) {
         String sentenciaSql = "DELETE FROM clientes WHERE idCliente = ?";
         PreparedStatement sentencia = null;
 
@@ -354,8 +353,8 @@ public class Modelo {
         String sentenciaSql = "SELECT idCliente as 'ID', " +
                 "nombre as 'Nombre cliente', " +
                 "apellidos as 'Apellidos cliente', " +
-                "telefono as 'Teléfono', " +
-                "email as 'Email', " +
+                "telefono as 'Teléfono cliente', " +
+                "email as 'Email cliente', " +
                 "fechaNacimineto as 'Fecha nacimiento', " +
                 "FROM clientes";
         PreparedStatement sentencia = null;
@@ -368,8 +367,8 @@ public class Modelo {
         String sentenciaSql = "SELECT idEmpleado as 'ID', " +
                 "nombre as 'Nombre empleado', " +
                 "apellidos as 'Apellidos empleado', " +
-                "telefono as 'Teléfono', " +
-                "email as 'Email', " +
+                "telefono as 'Teléfono empleado', " +
+                "email as 'Email empleado', " +
                 "especialidad as 'Especialidad', " +
                 "fechaContratacion as 'Fecha contratación', " +
                 "FROM empleados";
@@ -399,6 +398,54 @@ public class Modelo {
         return resultado;
     }
 
+    public boolean clienteNombreYaExiste(String nombre, String apellidos){
+        String nombreCompleto=apellidos+", "+nombre;
+        String consulta="SELECT existeNombreCliente(?)";
+        PreparedStatement function;
+        boolean nameExists=false;
+        try {
+            function=conexion.prepareStatement(consulta);
+            function.setString(1,nombreCompleto);
+            ResultSet rs = function.executeQuery();
+            rs.next();
+            nameExists=rs.getBoolean(1);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return nameExists;
+    }
+
+    public boolean telefonoEmpleadoYaExiste(String telefono){
+        String consulta="SELECT existeTelefonoEmpleado(?)";
+        PreparedStatement function;
+        boolean telefonoEmpleadoExists=false;
+        try {
+            function=conexion.prepareStatement(consulta);
+            function.setString(1,telefono);
+            ResultSet rs = function.executeQuery();
+            rs.next();
+            telefonoEmpleadoExists=rs.getBoolean(1);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return telefonoEmpleadoExists;
+    }
+
+    public boolean servicioYaExiste(int idServicio){
+        String consulta="SELECT existeServicio(?)";
+        PreparedStatement function;
+        boolean servicioExists=false;
+        try {
+            function=conexion.prepareStatement(consulta);
+            function.setString(1, String.valueOf(idServicio));
+            ResultSet rs= function.executeQuery();
+            rs.next();
+            servicioExists=rs.getBoolean(1);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return servicioExists;
+    }
 
 
 

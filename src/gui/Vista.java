@@ -47,7 +47,7 @@ public class Vista extends JFrame {
     JComboBox comboServicio;
     JComboBox comboEstilo;
     JTextField txtPrecio;
-    DateTimePicker fechaCita;
+    DatePicker fechaCita;
     JButton btnAnadirServicio;
     JButton btnModificarServicio;
     JButton btnEliminarServico;
