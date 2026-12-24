@@ -82,10 +82,12 @@ public class Modelo {
 
     void conectar() {
         try {
-            conexion = DriverManager.getConnection("jdbc:mysql://" + ip + ":3306/mibase", user, password);
+            conexion = DriverManager.getConnection("jdbc:mysql://" + ip + ":3306/tienda_tatuajes", user, password);
+            System.out.println("Conexion realizada correctamente");
         } catch (SQLException e) {
+            System.out.println("Error al conectar");
             try {
-                conexion = DriverManager.getConnection("jdbc:mysql://" + ip + ":3306/mibase", user, password);
+                conexion = DriverManager.getConnection("jdbc:mysql://" + ip + ":3306/tienda_tatuajes", user, password);
                 PreparedStatement statement = null;
 
                 //leo el fichero y lo guardo todo en un solo String
@@ -111,7 +113,7 @@ public class Modelo {
 
     private String leerFichero() throws IOException {
         //leemos el fichero basedatos_java.sql
-        BufferedReader reader = new BufferedReader(new FileReader("basedatos_java.sql"));
+        BufferedReader reader = new BufferedReader(new FileReader("TiendaTatuajes_java.sql"));
         String linea;
         StringBuilder stringBuilder = new StringBuilder();
         while ((linea = reader.readLine()) != null) {
@@ -194,7 +196,7 @@ public class Modelo {
             sentencia.setInt(2,idEmpleado);
             sentencia.setString(3,tipoServicio);
             sentencia.setString(4,estiloTatuaje);
-            sentencia.setFloat(5,precio);
+            sentencia.setFloat(5, Float.parseFloat(precio));
             sentencia.setDate(6,Date.valueOf(fechaCita));
             sentencia.executeUpdate();
         } catch (SQLException e) {
@@ -212,7 +214,7 @@ public class Modelo {
 
 
     void modificarCliente (String nombre, String apellido, String telefono, String email, LocalDate fechaNacimiento, int idCliente){
-        String sentenciaSql = "UPDATE clientes SET nombre=?, apellido=?, telefono=?, email=?, fechaNacimiento=? WHERE idCliente=?";
+        String sentenciaSql = "UPDATE clientes SET nombre=?, apellidos=?, telefono=?, email=?, fechaNacimiento=? WHERE idCliente=?";
         PreparedStatement sentencia = null;
         try {
             sentencia = conexion.prepareStatement(sentenciaSql);
@@ -262,7 +264,7 @@ public class Modelo {
 
     }
     void modificarServicio (String cliente, String empleado, String tipoServicio, String estiloTatuaje, String precio, LocalDate fechaCita, int idServicio){
-        String sentenciaSql= "UPDATE servicios SET cliente=?, empleado=?,tipoServicio=?, estiloTatuaje=?, precio=?, fechaCita=? WHERE idServicios=?";
+        String sentenciaSql= "UPDATE servicios SET idCliente=?, idEmpleado=?,tipoServicio=?, estiloTatuaje=?, precio=?, fechaCita=? WHERE idServicio=?";
         PreparedStatement sentencia= null;
 
         int idCliente = Integer.valueOf(cliente.split(" ")[0]);
@@ -274,7 +276,7 @@ public class Modelo {
             sentencia.setInt(2,idEmpleado);
             sentencia.setString(3,tipoServicio);
             sentencia.setString(4,estiloTatuaje);
-            sentencia.setFloat(5,precio);
+            sentencia.setFloat(5, Float.parseFloat(precio));
             sentencia.setDate(6,Date.valueOf(fechaCita));
             sentencia.setInt(7,idServicio);
             sentencia.executeUpdate();
@@ -355,7 +357,7 @@ public class Modelo {
                 "apellidos as 'Apellidos cliente', " +
                 "telefono as 'Teléfono cliente', " +
                 "email as 'Email cliente', " +
-                "fechaNacimineto as 'Fecha nacimiento', " +
+                "fechaNacimiento as 'Fecha nacimiento' " +
                 "FROM clientes";
         PreparedStatement sentencia = null;
         ResultSet resultado = null;
@@ -370,7 +372,7 @@ public class Modelo {
                 "telefono as 'Teléfono empleado', " +
                 "email as 'Email empleado', " +
                 "especialidad as 'Especialidad', " +
-                "fechaContratacion as 'Fecha contratación', " +
+                "fechaContratacion as 'Fecha contratación' " +
                 "FROM empleados";
         PreparedStatement sentencia = null;
         ResultSet resultado = null;
@@ -385,7 +387,7 @@ public class Modelo {
                 "s.tipoServicio as 'Tipo de servicio', " +
                 "s.estiloTatuaje as 'Estilo de tatuaje', " +
                 "s.precio as 'Precio', " +
-                "s.fechaCita as 'Fecha cita'" +
+                "s.fechaCita as 'Fecha cita' " +
                 "FROM servicios as s " +
                 "inner join empleados as e " +
                 "on e.idEmpleado = s.idEmpleado " +
@@ -400,7 +402,7 @@ public class Modelo {
 
     public boolean clienteNombreYaExiste(String nombre, String apellidos){
         String nombreCompleto=apellidos+", "+nombre;
-        String consulta="SELECT existeNombreCliente(?)";
+        String consulta="SELECT existeCliente(?)";
         PreparedStatement function;
         boolean nameExists=false;
         try {
@@ -431,13 +433,13 @@ public class Modelo {
         return telefonoEmpleadoExists;
     }
 
-    public boolean servicioYaExiste(int idServicio){
+    public boolean servicioYaExiste(String fechaCita){
         String consulta="SELECT existeServicio(?)";
         PreparedStatement function;
         boolean servicioExists=false;
         try {
             function=conexion.prepareStatement(consulta);
-            function.setString(1, String.valueOf(idServicio));
+            function.setString(1, String.valueOf(fechaCita));
             ResultSet rs= function.executeQuery();
             rs.next();
             servicioExists=rs.getBoolean(1);

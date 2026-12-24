@@ -28,8 +28,8 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
         setOptions();
         addActionListeners(this);
         addWindowSelectionListener(this);
-        //refrescarTodo();
-        //iniciar();
+        refrescarTodo();
+        iniciar();
     }
 
     private void addActionListeners(ActionListener listener){
@@ -186,12 +186,12 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
                 if(!e.getValueIsAdjusting() &&!((ListSelectionModel) e.getSource()).isSelectionEmpty()){
                     if (e.getSource().equals(vista.empleadoTabla.getSelectionModel())) {
                         int row = vista.empleadoTabla.getSelectedRow();
-                        vista.txtNombreEmpleado.setText(String.valueOf(vista.clienteTabla.getValueAt(row,1)));
-                        vista.txtApellidosEmpleado.setText(String.valueOf(vista.clienteTabla.getValueAt(row,2)));
-                        vista.txtTelefonoEmpleado.setText(String.valueOf(vista.clienteTabla.getValueAt(row,3)));
-                        vista.txtEmailEmpleado.setText(String.valueOf(vista.clienteTabla.getValueAt(row,4)));
+                        vista.txtNombreEmpleado.setText(String.valueOf(vista.empleadoTabla.getValueAt(row,1)));
+                        vista.txtApellidosEmpleado.setText(String.valueOf(vista.empleadoTabla.getValueAt(row,2)));
+                        vista.txtTelefonoEmpleado.setText(String.valueOf(vista.empleadoTabla.getValueAt(row,3)));
+                        vista.txtEmailEmpleado.setText(String.valueOf(vista.empleadoTabla.getValueAt(row,4)));
                         vista.comboEspecialidad.setSelectedItem(String.valueOf(vista.empleadoTabla.getValueAt(row,5)));
-                        vista.fechaContratacion.setDate((Date.valueOf(String.valueOf(vista.clienteTabla.getValueAt(row,6)))).toLocalDate());
+                        vista.fechaContratacion.setDate((Date.valueOf(String.valueOf(vista.empleadoTabla.getValueAt(row,6)))).toLocalDate());
                     } else if (e.getValueIsAdjusting()
                             && ((ListSelectionModel) e.getSource()).isSelectionEmpty() && !refrescar) {
                         if (e.getSource().equals(vista.clienteTabla.getSelectionModel())) {
@@ -370,7 +370,7 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
                 vista.dispose();
                 new Controlador(new Modelo(), new Vista());
                 break;
-            case "anadirCliente":
+            case "AnadirCliente":
                 try {
                     if (comprobarClienteVacio()) {
                         Util.showErrorAlert("Rellena todos los campos");
@@ -393,7 +393,7 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
                 borrarCamposCliente();
                 refrescarClientes();
                 break;
-            case "modificarCliente":
+            case "ModificarCliente":
                 try {
                     if (comprobarClienteVacio()) {
                         Util.showErrorAlert("Rellena todos los campos");
@@ -415,18 +415,18 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
                 borrarCamposCliente();
                 refrescarClientes();
                 break;
-            case "eliminarCliente":
+            case "EliminarCliente":
                 modelo.borrarCliente(Integer.parseInt(String.valueOf(vista.clienteTabla.getValueAt(vista.clienteTabla.getSelectedRow(), 0))));
                 borrarCamposCliente();
                 refrescarClientes();
                 break;
-            case "anadirEmpleado":
+            case "AnadirEmpleado":
                 try {
                     if (comprobarEmpleadoVacio()) {
                         Util.showErrorAlert("Rellena todos los campos");
                         vista.empleadoTabla.clearSelection();
                     } else if (modelo.telefonoEmpleadoYaExiste(vista. txtTelefonoEmpleado.getText())) {
-                        Util.showErrorAlert("Ese telefono ya existe. \n Introduce otro cliente diferente");
+                        Util.showErrorAlert("Ese telefono ya existe. \n Introduce otro empleado diferente");
                         vista.empleadoTabla.clearSelection();
                     } else {
                         modelo.insertarEmpleado(
@@ -435,7 +435,7 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
                                 vista.txtTelefonoEmpleado.getText(),
                                 vista.txtEmailEmpleado.getText(),
                                 String.valueOf(vista.comboEspecialidad.getSelectedItem()),
-                                vista.fechaNacimiento.getDate());
+                                vista.fechaContratacion.getDate());
                     }
                 }catch(NumberFormatException nfe){
                     Util.showErrorAlert("Introduce numeros en los campos que lo requieren");
@@ -444,7 +444,7 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
                 borrarCamposEmpleado();
                 refrescarEmpleados();
                 break;
-            case "modificarEmpleado":
+            case "ModificarEmpleado":
                 try {
                     if (comprobarEmpleadoVacio()) {
                         Util.showErrorAlert("Rellena todos los campos");
@@ -457,7 +457,7 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
                                 vista.txtTelefonoEmpleado.getText(),
                                 vista.txtEmailEmpleado.getText(),
                                 String.valueOf(vista.comboEspecialidad.getSelectedItem()),
-                                vista.fechaNacimiento.getDate(),
+                                vista.fechaContratacion.getDate(),
                                 Integer.parseInt(String.valueOf(vista.empleadoTabla.getValueAt(vista.empleadoTabla.getSelectedRow(), 0))));
                     }
                 }catch(NumberFormatException nfe){
@@ -467,18 +467,18 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
                 borrarCamposEmpleado();
                 refrescarEmpleados();
                 break;
-            case "eliminarEmpleado":
+            case "EliminarEmpleado":
                 modelo.borrarEmpleado(Integer.parseInt(String.valueOf(vista.empleadoTabla.getValueAt(vista.empleadoTabla.getSelectedRow(), 0))));
                 borrarCamposEmpleado();
                 refrescarEmpleados();
                 break;
-            case "anadirServicio":
+            case "AnadirServicio":
                 try {
                     if (comprobarServicioVacio()) {
                         Util.showErrorAlert("Rellena todos los campos");
                         vista.servicioTabla.clearSelection();
-                    } else if (modelo.servicioYaExiste(vista)) {
-                        Util.showErrorAlert("Ese telefono ya existe. \n Introduce otro cliente diferente");
+                    } else if (modelo.servicioYaExiste(String.valueOf(vista.fechaCita.getDate()))) {
+                        Util.showErrorAlert("Ya existe un servicio en esa fecha \n Introduce otra fecha diferente");
                         vista.servicioTabla.clearSelection();
                     } else {
                         modelo.insertarServicio(
@@ -496,7 +496,7 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
                 borrarCamposServicio();
                 refrescarServicios();
                 break;
-            case "modificarServicio":
+            case "ModificarServicio":
                 try {
                     if (comprobarServicioVacio()) {
                         Util.showErrorAlert("Rellena todos los campos");
@@ -519,7 +519,7 @@ public class Controlador implements ActionListener, ListSelectionListener, Windo
                 borrarCamposServicio();
                 refrescarServicios();
                 break;
-            case "eliminarServicio":
+            case "EliminarServicio":
                 modelo.borrarServicio(Integer.parseInt(String.valueOf(vista.servicioTabla.getValueAt(vista.servicioTabla.getSelectedRow(), 0))));
                 borrarCamposServicio();
                 refrescarServicios();

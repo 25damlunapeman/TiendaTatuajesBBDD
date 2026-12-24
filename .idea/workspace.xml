@@ -3,10 +3,9 @@
   <component name="ChangeListManager">
     <list default="true" id="f4f854dd-8d21-4fe4-9043-d855a9c46456" name="Default Changelist" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config.properties" beforeDir="false" afterPath="$PROJECT_DIR$/config.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/gui/Controlador.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/Controlador.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/gui/Modelo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/Modelo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/gui/Vista.form" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/Vista.form" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/gui/Vista.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/Vista.java" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -39,16 +38,17 @@
     <property name="project.structure.side.proportion" value="0.0" />
   </component>
   <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\lunan\IdeaProjects\TiendaTatuajesBBDD\libs" />
-      <recent name="C:\Users\lunan\IdeaProjects\TiendaTatuajesBBDD\src" />
-      <recent name="C:\Users\lunan\IdeaProjects\TiendaTatuajesBBDD\src\gui" />
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\lunan\IdeaProjects\TiendaTatuajesBBDD" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
       <recent name="base.enums" />
     </key>
-    <key name="MoveFile.RECENT_KEYS">
+    <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\lunan\IdeaProjects\TiendaTatuajesBBDD" />
+      <recent name="C:\Users\lunan\IdeaProjects\TiendaTatuajesBBDD\libs" />
+      <recent name="C:\Users\lunan\IdeaProjects\TiendaTatuajesBBDD\src" />
+      <recent name="C:\Users\lunan\IdeaProjects\TiendaTatuajesBBDD\src\gui" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -97,6 +97,7 @@
       <workItem from="1797491056627" duration="6021000" />
       <workItem from="1797577599715" duration="3356000" />
       <workItem from="1797925501675" duration="6919000" />
+      <workItem from="1798133755341" duration="2630000" />
     </task>
     <servers />
   </component>
